@@ -8,7 +8,7 @@ Type a message, press Enter, and everyone in your Discord call or game lobby hea
 <p align="center">
   <a href="https://fadis-tts.netlify.app">Website</a> ·
   <a href="../../releases/latest">Download</a> ·
-  <a href="https://www.virustotal.com/gui/file/5017396dab8ca569e39d7437cf3d4a6afc81e362240454d3b95eeab597a445c5">VirusTotal scan</a>
+  <a href="https://www.virustotal.com/gui/file/3d2030f48a4818b6f82a78b0ed20a733369cee5be2a80baa1e502ce2763efff6">VirusTotal scan</a>
 </p>
 
 ---
@@ -25,9 +25,9 @@ Type a message, press Enter, and everyone in your Discord call or game lobby hea
 
 ## Download
 
-Get **Fadis-TTS.zip** from the [latest release](../../releases/latest), unzip it and run **Fadi's TTS.exe**.
+Get **Fadis-TTS.zip** from the [latest release](../../releases/latest), unzip it, open the **Fadi's TTS** folder and run **Fadi's TTS.exe** (keep the `_internal` folder next to it).
 
-Windows may say *"Windows protected your PC"* because the app isn't signed with a paid certificate. Click **More info → Run anyway**. You can check the file yourself on [VirusTotal](https://www.virustotal.com/gui/file/5017396dab8ca569e39d7437cf3d4a6afc81e362240454d3b95eeab597a445c5), or build it from this code (below).
+Windows may say *"Windows protected your PC"* because the app isn't signed with a paid certificate. Click **More info → Run anyway**. You can check the file yourself on [VirusTotal](https://www.virustotal.com/gui/file/3d2030f48a4818b6f82a78b0ed20a733369cee5be2a80baa1e502ce2763efff6), or build it from this code (below).
 
 ## Setup (one time)
 
@@ -47,10 +47,10 @@ pip install -r requirements.txt
 python type_to_voice.py
 ```
 
-Build the .exe:
+Build the app (creates `dist\Fadi's TTS\`):
 
 ```powershell
-pyinstaller --noconfirm --onefile --windowed --name "Fadi's TTS" --icon icon.ico --add-data "icon.ico;." --hidden-import win32com.client --hidden-import pythoncom --collect-all soundfile --collect-all edge_tts --collect-data certifi type_to_voice.py
+powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
 Settings are saved in `%APPDATA%\TypeToVoiceChat\settings.json`. Add your own words in `%APPDATA%\TypeToVoiceChat\abbreviations.json`.
