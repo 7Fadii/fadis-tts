@@ -8,7 +8,7 @@ Type a message, press Enter, and everyone in your Discord call or game lobby hea
 <p align="center">
   <a href="https://fadis-tts.netlify.app">Website</a> ·
   <a href="../../releases/latest">Download</a> ·
-  <a href="https://www.virustotal.com/gui/file/85274a59082b42952c691f12be28b31925c5bdfe8389d5a0c594ee4a5c0b63b1">VirusTotal scan</a>
+  <a href="https://www.virustotal.com/gui/file/e3a567edbe3ba4b821bc990bb6445db854e1bca1e1e687f319d83cdae882ff47">VirusTotal scan</a>
 </p>
 
 ---
@@ -27,7 +27,7 @@ Type a message, press Enter, and everyone in your Discord call or game lobby hea
 
 Get **Fadis-TTS.zip** from the [latest release](../../releases/latest), unzip it, open the **Fadi's TTS** folder and run **Fadi's TTS.exe** (keep the `_internal` folder next to it).
 
-Windows may say *"Windows protected your PC"* because the app isn't signed with a paid certificate. Click **More info → Run anyway**. You can check the file yourself on [VirusTotal](https://www.virustotal.com/gui/file/85274a59082b42952c691f12be28b31925c5bdfe8389d5a0c594ee4a5c0b63b1), or build it from this code (below).
+Windows may say *"Windows protected your PC"* because the app isn't signed with a paid certificate. Click **More info → Run anyway**. You can check the file yourself on [VirusTotal](https://www.virustotal.com/gui/file/e3a567edbe3ba4b821bc990bb6445db854e1bca1e1e687f319d83cdae882ff47), or build it from this code (below).
 
 ## Setup (one time)
 

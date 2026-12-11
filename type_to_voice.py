@@ -213,10 +213,11 @@ class Speaker:
         self.on_state = on_state      # callback(bool speaking)
         self.stop_flag = threading.Event()
         self.settings = dict(DEFAULTS)
-        self.voices = []
+        # online + meme voices are known up front; the offline Windows voices are added by the worker
+        self.voices = list(NEURAL_VOICES) + list(PRESETS)
         self._ready = threading.Event()
         threading.Thread(target=self._run, daemon=True).start()
-        self._ready.wait(5)
+        self._ready.wait(15)
 
     def say(self, text):
         self.q.put(text)
@@ -309,11 +310,21 @@ class Speaker:
             try:
                 short = preset["voice"] if preset else NEURAL_VOICES.get(name)
                 if short:
-                    try:
-                        self.loop.run_until_complete(self._neural(text, s, short, emit))
-                    except Exception as e:  # offline / service down -> local voice
-                        print("Neural voice failed, using offline voice:", e)
-                        if not started[0]:
+                    err = None
+                    # the online service drops a connection now and then: try a fresh one before
+                    # giving up, so the chosen voice is used instead of silently switching to David
+                    for _ in range(3):
+                        try:
+                            self.loop.run_until_complete(self._neural(text, s, short, emit))
+                            err = None
+                            break
+                        except Exception as e:
+                            err = e
+                            if started[0] or self.stop_flag.is_set():
+                                break   # audio already playing (or stopped): don't repeat it
+                    if err is not None:  # offline / service down -> local voice
+                        print("Neural voice failed, using offline voice:", err)
+                        if not started[0] and not self.stop_flag.is_set():
                             male = [v for v in tokens if "David" in v] or list(tokens)
                             sapi(text, s, male[0], emit)
                 else:
@@ -685,6 +696,13 @@ class App:
         def test():
             apply()
             self.speaker.say("Testing, one two three.")
+
+        # changes take effect straight away, and closing the window with X keeps them
+        for cb in (voice, out, mon):
+            cb.bind("<<ComboboxSelected>>", lambda e: apply())
+        for sl in (rate, pitch, vol):
+            sl.bind("<ButtonRelease-1>", lambda e: apply(), add="+")
+        win.protocol("WM_DELETE_WINDOW", lambda: (apply(), win.destroy()))
 
         footer = tk.Frame(win, bg=BG_DARK)
         footer.pack(fill="x", side="bottom")
